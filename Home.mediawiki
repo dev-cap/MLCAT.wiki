@@ -1,0 +1,21 @@
+Welcome to the MailingListParser wiki!
+
+Goal -
+
+The main obejective of developing a mailing list parser is to extract information from mailing list such as
+sender, receivers etc. This information is then used to construct an organizational (or commmunication)
+structure using hypergraphs and perform analysis on it.
+
+Details - 
+
+1. The parser is python based and makes use of the web scraping tool scrapy.
+
+2. The archive of mail threads of LINUX-RT Users is used as the dataset.
+
+Updates -
+
+1. Read up documentation of scarpy.
+
+2. Bulit a carwler to extract the links to all mail thread from the index of mails.
+
+
