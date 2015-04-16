@@ -24,19 +24,21 @@ Update 2 -
 NoSql databases , Redis and Cassandra were considered as possible databases for storing scraped
 data
 
-Redis  :1. Data is stored in terms of key-value pair.
-        2. Disk-backed in-memory database
-        3. Master slave architecture with replication
-        4. Provides different data structures such as string, sets, lists ,etc. for storgae of data
-        5. Provides transactions
+Redis  :
+a. Data is stored in terms of key-value pair.
+b. Disk-backed in-memory database
+c. Master slave architecture with replication
+d. Provides different data structures such as string, sets, lists ,etc. for storgae of data
+e. Provides transactions
     
-Cassandra :1. Column-family database
-           2. Provides querying capabilities as seen in relational databases. Uses CQL3 for querying
-           3. No master slave architecture, all nodes are considered equal
-           4. Writes can be faster than reads, when reads are disk bound.
-           5. Map/reduce possible with Apache Hadoop.
+Cassandra :
+a. Column-family database
+b. Provides querying capabilities as seen in relational databases. Uses CQL3 for querying
+c. No master slave architecture, all nodes are considered equal
+d. Writes can be faster than reads, when reads are disk bound.
+e. Map/reduce possible with Apache Hadoop.
 
- Both databases have python API.
+Both databases have python API.
  
 While Redis provides better performance speed due to the fact that updates are done in-memory, 
 we cannot set  more than one attribute as a key and hence cannot performance multi-key operations. 
