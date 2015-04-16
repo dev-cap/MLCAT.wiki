@@ -49,7 +49,7 @@ d. Writes can be faster than reads, when reads are disk bound.
 e. Map/reduce possible with Apache Hadoop.
 
 Both databases have python API.
- 
+
 While Redis provides better performance speed due to the fact that updates are done in-memory, 
 we cannot set  more than one attribute as a key and hence cannot performance multi-key operations. 
 Also the dataset  size is limited to the size of the computer RAM. Considering the above points, 
