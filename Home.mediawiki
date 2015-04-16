@@ -25,17 +25,27 @@ NoSql databases , Redis and Cassandra were considered as possible databases for 
 data
 
 Redis  :
+
 a. Data is stored in terms of key-value pair.
+
 b. Disk-backed in-memory database
+
 c. Master slave architecture with replication
+
 d. Provides different data structures such as string, sets, lists ,etc. for storgae of data
+
 e. Provides transactions
     
 Cassandra :
+
 a. Column-family database
+
 b. Provides querying capabilities as seen in relational databases. Uses CQL3 for querying
+
 c. No master slave architecture, all nodes are considered equal
+
 d. Writes can be faster than reads, when reads are disk bound.
+
 e. Map/reduce possible with Apache Hadoop.
 
 Both databases have python API.
