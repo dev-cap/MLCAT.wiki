@@ -24,26 +24,26 @@ Update 2 -
 NoSql databases , Redis and Cassandra were considered as possible databases for storing scraped
 data
 
-    Redis  : Data is stored in terms of key-value pair.
-             Disk-backed in-memory database
-             Master slave architecture with replication
-             Provides different data structures such as string, sets, lists ,etc. for storgae of data
-             Provides transactions
+Redis  :1. Data is stored in terms of key-value pair.
+        2. Disk-backed in-memory database
+        3. Master slave architecture with replication
+        4. Provides different data structures such as string, sets, lists ,etc. for storgae of data
+        5. Provides transactions
     
-    Cassandra : Column-family database
-                Provides querying capabilities as seen in relational databases. Uses CQL3 for querying
-                No master slave architecture, all nodes are considered equal
-                Writes can be faster than reads, when reads are disk bound.
-                Map/reduce possible with Apache Hadoop.
+Cassandra :1. Column-family database
+           2. Provides querying capabilities as seen in relational databases. Uses CQL3 for querying
+           3. No master slave architecture, all nodes are considered equal
+           4. Writes can be faster than reads, when reads are disk bound.
+           5. Map/reduce possible with Apache Hadoop.
 
  Both databases have python API.
  
- While Redis provides better performance speed due to the fact that updates are done in-memory, 
- we cannot set  more than one attribute as a key and hence cannot performance multi-key operations. 
- Also the dataset  size is limited to the size of the computer RAM. Considering the above points, 
- I concluded that Cassandra  would be used for storing scraped data. However, this idea was 
- dropped on further consideration, as most of Cassandra's processing utility would not be used,
- making it just a temporary store. It was finally decided to store the scraped data in normal files.
+While Redis provides better performance speed due to the fact that updates are done in-memory, 
+we cannot set  more than one attribute as a key and hence cannot performance multi-key operations. 
+Also the dataset  size is limited to the size of the computer RAM. Considering the above points, 
+I concluded that Cassandra  would be used for storing scraped data. However, this idea was 
+dropped on further consideration, as most of Cassandra's processing utility would not be used,
+making it just a temporary store. It was finally decided to store the scraped data in normal files.
 
 2. Changed mailing list archive to Linux Kernel Mailing List archive from Linux Real Time Users archive as certain important fields such as refernce number for each mail was not available in the previous archive.
 
