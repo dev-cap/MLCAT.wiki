@@ -2,9 +2,9 @@ Welcome to the MailingListParser wiki!
 
 Goal -
 
-The main obejective of developing a mailing list parser is to extract information from mailing list such as
-sender, receivers etc. This information is then used to construct an organizational (or commmunication)
-structure using hypergraphs and perform analysis on it.
+The main objective of developing a mailing list parser is to extract information from mailing list such as
+sender, receivers etc. This information is then used to construct an organizational (or communication)
+structure using hyper-graphs and perform analysis on it.
 
 Details - 
 
@@ -16,7 +16,7 @@ Updates 1 -
 
 1. Read up documentation of scrapy.
 
-2. Bulit a carwler to extract the links to all mail thread from the index of mails.
+2. Built a crawler to extract the links to all mail thread from the index of mails.
 
 Update 2 -
 
@@ -60,3 +60,13 @@ making it just a temporary store. It was finally decided to store the scraped da
 2. Changed mailing list archive to Linux Kernel Mailing List archive from Linux Real Time Users archive as certain important fields such as refernce number for each mail was not available in the previous archive.
 
 3. Built a crawler to extract data from the mailing list archive. Unable to retrieve all of the data due to network problems. 
+
+Update 3 (a quick run through of the work done till now) -
+
+1. Since the lkml.org mailing list archives have abstracted the required headers,we are unable to use the scrapy framework to scrape out data from them. As result, a mail account was created to subscribe to this mailing list.
+
+2. A mail parser was written to extract the required header details from the mail. The imaplib library was used to access the mail inbox and fetch mails while the email library was used to extract the required information from the headers.
+
+3. Now, when the information from the mail headers were extracted initially, it was noticed that two of the required fields - Message-Id and References  contained string values which would not help when it came to analysis of data. So these string values were replaced bu the UID of mail they are associated with.
+
+4. The output is stored in a .json file. Now, graph edges have to be generated in the format as mentioned in http://gephi.github.io/users/supported-graph-formats/csv-format/. However, the data stored in .json file has a lot of duplicates and needs clean up before the edges can be generated. 
