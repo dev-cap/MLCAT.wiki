@@ -2,6 +2,7 @@
 http://matplotlib.org/users/pyplot_tutorial.html   
 http://snap.stanford.edu/class/cs224w-2012/nx_tutorial.pdf   
 https://graph-tool.skewed.de/
+http://igraph.org/redirect.html
 
 ###GMail labels and IMAP Folders###
 The relation between IMAP folders and Gmail labels is explained in the following webpages.   
