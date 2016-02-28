@@ -1,0 +1,1 @@
+1. Too many subscribers are on the CC/BCC list. These are like marked, but silent people. What social role do they play in this scenario?
