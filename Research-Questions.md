@@ -1,4 +1,4 @@
-Overall Research Objectives:
+###Overall Research Objectives:###
 The objective of this research is to answer the following questions.
 
 1. How does a typical mailing list subscriber communicate with other subscribers?
@@ -6,6 +6,9 @@ The objective of this research is to answer the following questions.
 3. What are the suitable graph models (simple, weighted - directed, hypergraph) for the discussion threads and subscriber communication?
 4. In light of answers to above questions, what kind of updates can be done to mailing list filters in order to remove spam messages for subscribers.
 
+We shall use Linux Kernel Mailing List (LKML) as the base case to form suitable hypothesis. After the hypotheses are formulated, we shall validate the hypotheses on other open mailing lists.
+
+***
 
 
 List of running questions
