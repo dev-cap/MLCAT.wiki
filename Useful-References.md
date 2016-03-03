@@ -13,3 +13,8 @@ https://askleo.com/how-do-gmail-labels-relate-to-folders/
 ###Python IMAP Library###
 https://pymotw.com/2/imaplib/   
 http://stackoverflow.com/questions/28776250/move-mail-in-imap-with-python-library
+
+###Visualization Techniques####
+http://sebastianraschka.com/Articles/heatmaps_in_r.html    
+http://nbviewer.jupyter.org/github/rasbt/pattern_classification/blob/master/clustering/hierarchical/clust_complete_linkage.ipynb    
+http://blog.rstudio.org/2015/06/24/d3heatmap/   
