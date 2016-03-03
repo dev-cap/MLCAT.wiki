@@ -18,3 +18,8 @@ http://stackoverflow.com/questions/28776250/move-mail-in-imap-with-python-librar
 http://sebastianraschka.com/Articles/heatmaps_in_r.html    
 http://nbviewer.jupyter.org/github/rasbt/pattern_classification/blob/master/clustering/hierarchical/clust_complete_linkage.ipynb    
 http://blog.rstudio.org/2015/06/24/d3heatmap/   
+http://stat.ethz.ch/R-manual/R-patched/library/stats/html/heatmap.html    
+
+https://cran.r-project.org/web/packages/treemap/treemap.pdf   
+https://en.wikipedia.org/wiki/Treemapping   
+https://www.youtube.com/watch?v=Lfv-hOXFgOk&list=PLM4DV2Cfgpjv2lw6DOX-efCyG_ZvQgxSL&index=5   
