@@ -14,3 +14,5 @@ We shall use Linux Kernel Mailing List (LKML) as the base case to form suitable 
 List of running questions
 
 1. Why do mailing list subscribers put people in to CC, BCC instead of To?
+2. What is the Dunbar number (see: https://en.wikipedia.org/wiki/Dunbar's_number) on LKML?
+3. What are the primary labels for each of the subscribers of the LKML?
