@@ -17,7 +17,7 @@ _Driver - fetch_headers.py_
 
 4. check_headers.add_missing_headers(to_add=missing_uid)
     4.1 imap_hdr.get_mail_header(list_of_headers_to_get, range_=True)
-        4.1.1 imap_hdr.init_uid_map()
+        4.1.1 imap_hdr.init_uid_map() 
         4.1.2 imap_conn.open_connection()
         4.1.3 imap_hdr.date_to_utc()
         4.1.4 encoder.NoIndent()
