@@ -13,7 +13,9 @@ Further research objectives:
 2. **Degree distribution** of the nodes and authors in the mailing list.
 3. **Mean path length analysis**
 4. **Community detection**: Identification of the various communities of authors in the mailing list and assigning proper labels for these communities.
-
+5. Stability and growth of an egocentric neighbourhood.
+6. Identification of a pattern that leads to changes in marked observers across generations in a thread.
+ 
 We shall use Linux Kernel Mailing List (LKML) as the base case to form suitable hypothesis. After the hypotheses are formulated, we shall validate the hypotheses on other open mailing lists. This research can be divided into data collection, the analysis of threads and the author-centric analysis.
 
 ***
@@ -25,3 +27,4 @@ We shall use Linux Kernel Mailing List (LKML) as the base case to form suitable 
 3. What are the primary labels for each of the subscribers of the LKML?
 4. Is there a correlation between the number of authors and the length of a thread (either in time or the number of messages)?
 5. Each user can be thought of as a peer or a server. Servers arrive or depart with a high churn rate. A peer posts a question (ticket) and waits for service while the ticket is serviced by a server or sometimes self-serviced. If this is the case, what is the churn rate or diurnal activity and the message arrival and servicing characterization?
+6. Is there a correlation between the number of marked people in a node and the height of node? Does this relationship depend on the length of the entire thread? 
