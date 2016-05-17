@@ -53,7 +53,7 @@ _Driver - fetch_headers.py_
         are no references to mails that do not exist and to ease the processing of headers
 
     6.2 imap_conn.open_connection()
-        - Function to establish to mail server and login to user account using IMAP4 protocol.
+        - Function to establish connection to the mail server and login to user account using IMAP4 protocol.
         - Returns the connection object used in establishing IMAP connection to mail server.
 
     6.3 imap_hdr.date_to_utc()
