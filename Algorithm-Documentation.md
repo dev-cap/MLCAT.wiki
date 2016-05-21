@@ -1,4 +1,4 @@
-**NOTE:** To be rewritten as per the latest code commit and also to be written in the style of usecases. This page is to serve as a collection pseudo algorithms to complete significant tasks in research.
+**NOTE:** To be rewritten as per the latest code commit and also to be written in the style of usecases. This page is to serve as a collection pseudo algorithms to complete significant tasks in research. Ultimately after clean up, the page content should move to Research Paper Outline page.
 
 ### Function Calls to Fetch Headers from IMAP Server
 _Driver - fetch_headers.py_
