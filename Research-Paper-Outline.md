@@ -3,6 +3,15 @@ email stream --> RFC 822 headers --> json file, UID dictionary
 ## Data Collection Methodology for IMAP##
 From the email stream of the mailing list that has been cleaned from spam, the RFC 822 mail headers are extracted and the From, To, CC, Message-ID, In-Reply-To and the time-stamp fields are saved to a JSON file ("headers.json"). Since we have access to the mails after the time of subscription to the mailing list, if any of the mails contain a reference to mails before subscription (in the form of a 0 in its list of references), then they represent some sort of incomplete information and cannot be included for analysis. The JSON file is cleaned to remove such orphaned children nodes using the **"data_cleanup.py"** module and saved to clean_data.json. 
 
+#Concepts#
+##Message Thread Graphs##
+The idea is to generate one graph for each message thread. This way, you don't need to perform the weakly connected component analysis at all. Graphviz works really well for graphs of small sizes (<50 nodes).
+
+Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes should be shown at the same level. See the last example of the page http://graphs.grevian.org/example. The given example shows left to right layout; for us, top-to-bottom layout is preferable. You can see the full Graphviz documentation at http://www.graphviz.org/pdf/dotguide.pdf
+
+The pygraphviz layout advice is also available at: http://stackoverflow.com/questions/22207802/pygraphviz-networkx-set-node-level-or-layer?rq=1
+
+
 #Analysis#
 ## Analysis of Threads##
 The analysis of the threads in the mailing list utilizes the graph_nodes.csv, graph_edges.csv and clean_data.json files generated during the data collection process. The graph_generate_dot.py and graph_generate_gexf.py modules generate the graph files in GEXF, DOT and PNG formats, which are the used for further analysis and for verification of results on a thread level basis. The wh_table_threads.py module generates a width height table for the authors graph and saves it as a CSV file. The width height table is a representation of the number of nodes in the graph that have a given height and a given number of children in a tabular form. This table can further be used for non-parametric estimation. The time_statistics_threads.py module generates a frequency distribution of the inter-arrival times between nodes in threads and another distribution of the length of threads. 
