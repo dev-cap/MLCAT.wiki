@@ -52,15 +52,13 @@ The width height table is a representation of the number of nodes in the graph t
 ![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																												
 
 2. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
-Ignoring threads of zero length:
-95th Percentile Thread Length: 2167074.0 secs = 601.96 hrs (Around 25 days)
-99th Percentile Thread Length: 4337962.0 secs = 1204.99 hrs (Around 50 days)
-
-Including threads of zero length:
-95th Percentile Thread Length: 1637235.0 secs = 454.79 hrs (Around 19 days)
-99th Percentile Thread Length: 3751842.0 secs = 1042.18 hrs (Around 43 days)
-
-Thus, by ignoring the threads that are zero seconds long, it takes 25 days for 95% of the threads in the LKML to end and double that amount for 99% of the threads to end.
+Ignoring threads that have only a single author:
+95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs.
+99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs.
+Including threads that have only a single author:
+95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs.
+99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
+Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
 ![Thread Inter-Arrival Times Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/Inter_arrival_times_hist.png)
 
