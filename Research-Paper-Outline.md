@@ -73,6 +73,9 @@ The participant_size table is a series between the number of mails in a thread a
 
 
 #Results#
+#Author Network#
+analysis on the author network.
+
 ##Community Detection##
 
 #Conclusions#
