@@ -71,6 +71,10 @@ The width height table for the authors is a representation of the number of tota
 The participant_size table is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. The first twenty entries of this table is given below:
 ![Participant Size Table](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/participant_size_table.png)
 
+
+#Results#
+##Community Detection##
+
 #Conclusions#
 1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
 Ignoring threads of zero length:
