@@ -1,15 +1,19 @@
 # Data Preprocessing#
 email stream --> RFC 822 headers --> json file, UID dictionary
+
 ## Data Collection Methodology for IMAP##
 From the email stream of the mailing list that has been cleaned from spam, the RFC 822 mail headers are extracted and the From, To, CC, Message-ID, In-Reply-To and the time-stamp fields are saved to a JSON file ("headers.json") using the **imap_hdr.py** and **imap_conn.py** modules. The mapping between the UIDs and Message-IDs are stored in another JSON file ("thread_uid_map.json") in order to facilitate the reconstruction of the threads from the Reference or In-Reply-To fields. Since we have access to the mails after the time of subscription to the mailing list, if any of the mails contain a reference to mails before subscription (in the form of a 0 in its list of references), then they represent some sort of incomplete information and cannot be included for analysis. The JSON file is cleaned to remove such orphaned children nodes using the **"data_cleanup.py"** module and saved to clean_data.json. 
+
 ## Data Collection Methodology for MBOX##
 From the .MBOX file, the header information is extracted using two predefined classes available in the Python Standard Library: Mailbox and Message, for accessing and manipulating on-disk mailboxes and the messages they contain respectively. Mailbox offers a dictionary-like mapping from keys to message and messages can be a string or a file and that contain an RFC 2822-compliant message, which is read and parsed. The messages are parsed and the header information containing the fields From, To, CC, Message-ID, In-Reply-To, Reference and Time is extracted for each message in the .MBOX file using the **mbox_hdr.py** module and is then saved to a JSON file ("headers.json"). The Reference and In-Reply-To fields are used to reconstruct the thread and they point to either a Message_ID or to 0 (referring to a mail not present in the mailbox file). Hence an unique Message-ID is provided to each message in the .MBOX file in the ascending order of their arrival times. The The mapping between the UIDs and Message-IDs are stored in another JSON file ("thread_uid_map.json") in order to facilitate the reconstruction of the threads. The JSON file is then cleaned to remove orphaned children nodes using the **"data_cleanup.py"** module and saved to clean_data.json in a process that is similar to the one used for headers fetched directly from the IMAP servers. 
 
 #Concepts#
 ##Message Thread Graphs##
 The idea is to generate one graph for each message thread. Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes should be shown at the same level. 
+
 ##Author Interaction Graphs##
 Thread-wise and for the entire mailing list
+
 ##Width-Height Tables##
 For threads and for authors
 
@@ -19,10 +23,10 @@ The analysis of the threads in the mailing list utilizes the graph_nodes.csv, gr
 
 _**A note on ignoring lone author threads:**_ Many of the analysis modules allow for ignoring threads that have only a single author. This is preferable as such threads don't correspond to interactions between individuals and more often than not are patches. If another author joins the thread, then it becomes a conversation between multiple individuals and the thread is no longer ignored in the analysis. Further, this allows for comparisons of the results of the analysis between the cases where such threads are ignored or taken into consideration.
 
-Topics to be analyzed in here are:
-1. **thread width-height table** - we need to perform frequency interpretation of this table with 1% and 5% significance cutoffs; we can also try the nonparametric estimation / kernel density functions on the frequency data to summarize the data into a standard form.
-1. **thread length analysis** - 
-1. **message arrival time analysis** - initial hypothesis was that the message arrival time would be poison. But it is not the case. A proper fitting to a well-known distribution would be good.
+The analysis was centered on the following topics:
+1. **thread width-height table:** we need to perform frequency interpretation of this table with 1% and 5% significance cutoffs; we can also try the non-parametric estimation / kernel density functions on the frequency data to summarize the data into a standard form.
+2. **thread length analysis**
+3. **message arrival time analysis:** Initial hypothesis was that the message arrival time would be Poisson, however it is not the case. A proper fitting to a well-known distribution would be good.
 
 ###Server model###
 A suggestion from Joshi sir is to model each user as a server in a circle. The servers can arrive and depart at a predictable churn rate. The servers can issue tokens aka ask questions on the mailing list; the issued tokens can be consumed by any server including the source itself. A source consuming its own token is equivalent to a source sending an email question and answering the question herself. A service model has to be evolved on top of this theoretical framework.    
@@ -30,8 +34,6 @@ A few questions that we can ask on this framework are:
 
 1. What is the churn rate? Is it an invariant?
 1. What are the characteristics of message arrival and servicing times?
-
-
 
 ## Analysis of Author Interactions##
 The author-centric analysis primarily uses clean_data.json for referring to the To, CC, and From fields as indexed by the graph_nodes.csv and graph_edges.csv files. The analysis of the temporal behaviour of the authors is done on an author_centric temporal multigraph or a weighted graph depending on the requirements. These graphs are generated by the graph_generate_authors.py module. This graph is also used to generate a width height table for the authors which is a representation of the number of total and new authors in a thread aggregated at a given generation. The participant_size table is also generated which is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. There seems to be a correlation between the number of authors participating in a discussion and the number of generations in (length of) a discussion thread.
@@ -44,8 +46,6 @@ Once the graphs are created, we can find the following graph / network propertie
 1. popular authors
 1. mean path length and other relevant centrality measures
 1. **community detection algorithms** - clustering and modularity coefficients across timescales, relevant labels for communities through text mining.
-
-
 
 #Statistical Results##
 ## Statistics on Discussion Threads##
@@ -73,22 +73,20 @@ The width height table for the authors is a representation of the number of tota
 The participant_size table is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. The first twenty entries of this table is given below:
 ![Participant Size Table](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/participant_size_table.png)
 
-
-#Results#
 #Author Network#
-analysis on the author network.
+Analysis on the author network
 
 ##Community Detection##
 
 #Conclusions#
-1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
-Ignoring threads of zero length:
-95th Percentile Thread Length: 2167074.0 secs = 601.96 hrs (Around 25 days)
-99th Percentile Thread Length: 4337962.0 secs = 1204.99 hrs (Around 50 days)
-
-Including threads of zero length:
-95th Percentile Thread Length: 1637235.0 secs = 454.79 hrs (Around 19 days)
-99th Percentile Thread Length: 3751842.0 secs = 1042.18 hrs (Around 43 days)
+1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths: 
+Ignoring threads that have only a single author: 
+95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
+99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
+Including threads that have only a single author: 
+95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
+99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs. 
+Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
 Thus, by ignoring the threads that are zero seconds long, it takes 25 days for 95% of the threads in the LKML to end and double that amount for 99% of the threads to end.
 
