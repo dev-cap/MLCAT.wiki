@@ -57,13 +57,13 @@ The width height table is a representation of the number of nodes in the graph t
 ![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																												
 
 2. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
-Ignoring threads that have only a single author: 
-* 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
-* 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
-Including threads that have only a single author: 
-* 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
-* 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
-Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
+ - Ignoring threads that have only a single author: 
+    - 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
+    - 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
+ - Including threads that have only a single author: 
+    - 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
+    - 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
+ - Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
 ![Thread Length Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/thread_length_hist.png)
 
@@ -87,12 +87,12 @@ Analysis on the author network
 
 #Conclusions#
 1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths: 
-Ignoring threads that have only a single author: 
-* 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
-* 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
-Including threads that have only a single author: 
-* 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
-* 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs. 
-Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
+ - Ignoring threads that have only a single author: 
+    - 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
+    - 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
+ - Including threads that have only a single author: 
+    - 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
+    - 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
+ - Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
 2. For discussions that happen slowly in time, authors arrive slowly and the discussion spans many generations. In contrast, for discussions that end quickly (non-singular) in time, authors arrive quickly and the discussion ends within a few generations. This difference in the temporal characteristics of the authors can be attributed to the type of the topic. For popular topics, authors come in quickly from many sources whereas for specialized topics help trickles in slowly over time leading to a _skinny_ and long thread. (Question: What are these popular threads? Can text mining help us detect popular topics?)
