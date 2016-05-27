@@ -12,10 +12,13 @@ From the .MBOX file, the header information is extracted using two predefined cl
 The idea is to generate one graph for each message thread. Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes should be shown at the same level. 
 
 ##Author Interaction Graphs##
-Thread-wise and for the entire mailing list
+These graphs that show the interaction between authors either through multiple edges or through edge weights. There is an edge from one author to another if the former sent a message to the latter. These graphs can be generated either thread-wise and for the entire mailing list.
+
+##Author Message Bipartite Graphs##
+The bipartite graph among all the users and messages in the mailing list such that all the users are on one side and all the messages will be on another. A directed edge would be drawn from author to the message sent by the author. A directed edge would be drawn from message to all the users who are in To and CC fields. A projection of this bipartite graph is then generated.
 
 ##Width-Height Tables##
-For threads and for authors
+The width height table is a representation of the number of nodes in the graph that have a given height and a given number of children in a tabular form. The width height table for the authors is a representation of the number of total and new authors in a thread aggregated at a given generation.
 
 #Analysis#
 ## Analysis of Threads##
@@ -54,15 +57,19 @@ The width height table is a representation of the number of nodes in the graph t
 ![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																												
 
 2. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
-Ignoring threads that have only a single author:
-95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs.
-99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs.
-Including threads that have only a single author:
-95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs.
-99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
+Ignoring threads that have only a single author: 
+* 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
+* 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
+Including threads that have only a single author: 
+* 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
+* 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
 Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
-![Thread Inter-Arrival Times Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/Inter_arrival_times_hist.png)
+![Thread Length Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/thread_length_hist.png)
+
+![Message Inter-Arrival Times Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/Inter_arrival_times_hist.png)
+
+![Message Inter-Arrival Times Histogram with time ranging from 0 to 10000](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
 
 ## Statistics on Author Graphs##
 1. Width Height Table for the Author Interaction Graph
@@ -81,15 +88,11 @@ Analysis on the author network
 #Conclusions#
 1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths: 
 Ignoring threads that have only a single author: 
-95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
-99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
+* 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
+* 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
 Including threads that have only a single author: 
-95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
-99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs. 
+* 95th Percentile Thread Length: 1812083.0 secs. or 503.36 hrs. 
+* 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs. 
 Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
-
-Thus, by ignoring the threads that are zero seconds long, it takes 25 days for 95% of the threads in the LKML to end and double that amount for 99% of the threads to end.
-
-![Thread Inter-Arrival Times Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/Inter_arrival_times_hist.png)
 
 2. For discussions that happen slowly in time, authors arrive slowly and the discussion spans many generations. In contrast, for discussions that end quickly (non-singular) in time, authors arrive quickly and the discussion ends within a few generations. This difference in the temporal characteristics of the authors can be attributed to the type of the topic. For popular topics, authors come in quickly from many sources whereas for specialized topics help trickles in slowly over time leading to a _skinny_ and long thread. (Question: What are these popular threads? Can text mining help us detect popular topics?)
