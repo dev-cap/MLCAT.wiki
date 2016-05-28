@@ -11,10 +11,44 @@ Since the Message-ID and the list of references obtained from each header is a t
 
 The **init_uid_map()** function ensures that references are correctly recorded in the JSON file such that there are no references to mails that do not exist and to ease the processing of headers by initializing a map with the string in the Message-Id field of the header to the UID of the mail. This function reads the header.json file and adds required entries to the map before the process of fetching new headers. The **date_to_UTC()** function converts a formatted string containing date and time from a local timezone to UTC, by taking into consideration the multiple possible formats of the input parameter.
 
+# mbox_hdr.py
+
+# imap_fetch_headers.py
+
+# mbox_fetch_headers.py
+
 # data_cleanup.py
 Since we have access to the mails after the time of subscription to the mailing list, if any of the mails contain a reference to mails before subscription (in the form of a 0 in its list of references), then their references field is incomplete and cannot be included for analysis. Hence, the data present in headers.json file must be cleaned before proceeding further. This is done by the **remove_invalid_references()** function in this module. Here, one JSON object at a time is read from the headers.json file using the **lines_per_n()** function from the **read_json** module under the **util** package, which takes as arguments the file object and the number of lines to be read and combined into a single string.The string returned thus is used by the json.loads() function to load the JSON object.
 
 For each JSON object obtained as mentioned above, the presence of a 0-reference is checked for. The Message-IDs of all such mails are added to a set and the object are then discarded. Even if JSON objects that do not have a 0 in its list of references have a reference to any of the Messaged-IDs that are present in the above set they are discarded. The headers that are not incomplete are then written into another JSON file (clean_data.json). Note that if the list of references of the of the mail is None, then such mails are indicative of being the root of a thread of discussion and such headers are valid and complete.
 
+# check_headers.py
+
 # graph_edges.py
 This module reads from clean_data.json and writes a list of all nodes and edges into a separate CSV file. To make the graph_edges.csv file, for every mail in a thread the last Message-ID in the list of references indicates the message-id of the immediate ancestor or parent of the mail in the thread. Wherever the list is present, the last element is extracted from it and is written onto the file along with the Message-ID of the current thread in the following format: _<Parent message-id> ;< message-id>_. Similarly for graph_nodes.csv, the Message_ID, the sender's mail address and the time-stamp is written into as comma separated values. Both the edge list and the node list are used to generate graphs and width height tables.
+
+# graph_generate_threads.py
+
+# graph_generate_authors.py
+
+# graph_msg_author_bipartite.py
+
+# graph_thread_author_interaction.py
+
+# graph_authors_community.py
+
+# graph_authors_motif.py
+
+# hypergraph_generate_edge.py
+
+# wh_table_authors.py
+
+# wh_table_threads.py
+
+# participant size_table.py
+
+# time_statistics_threads.py
+
+# author_uid_map.py
+
+# read_utils.py
