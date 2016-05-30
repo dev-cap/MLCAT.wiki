@@ -39,12 +39,17 @@ This module contains all the necessary functions for the maintenance of the JSON
 This module reads from clean_data.json and writes a list of all nodes and edges into a separate CSV file. To make the graph_edges.csv file, for every mail in a thread the last Message-ID in the list of references indicates the message-id of the immediate ancestor or parent of the mail in the thread. Wherever the list is present, the last element is extracted from it and is written onto the file along with the Message-ID of the current thread in the following format: _<Parent message-id> ;< message-id>_. Similarly for graph_nodes.csv, the Message_ID, the sender's mail address and the time-stamp is written into as comma separated values. Both the edge list and the node list are used to generate graphs and width height tables.
 
 # graph_generate_threads.py
+This module is used to generate a thread-wise view of the entire mailing list by saving the a graph representing the messages in a thread as a tree using the References and In-Reply-TO fields from the mail headers. The thread graphs are
+then saved to GEXF, DOT and PNG formats. All authors of a thread are identified and each author is given a unique colour. All messages sent by this author get the same colour. Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes are shown at the same level.
 
 # graph_generate_authors.py
+This module is used to  graphs that show the interaction between authors in the mailing list. There is an edge from one author to another if the former sent a message to the latter either in To or by marking in CC. These graphs are for  the entire mailing list. 
 
 # graph_msg_author_bipartite.py
+This module is used to generate bipartite graph among all the users and messages in the mailing list such that all the users are on one side and all the messages will be on another. A directed edge would be drawn from author to the message sent by the author. A directed edge would be drawn from message to all the users who are in To and CC fields. A projection of this bipartite graph is then generated.
 
 # graph_thread_author_interaction.py
+This module is used to generate graphs that show the interaction between authors either through multiple edges or through edge weights. There is an edge from one author to another if the former sent a message to the latter. These graphs depict thread-wise interaction of the authors for the entire mailing list and these interactions are labelled in chronological order to help identify the flow of messages across authors.
 
 # graph_authors_community.py
 
