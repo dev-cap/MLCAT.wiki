@@ -9,7 +9,7 @@ From the .MBOX file, the header information is extracted using two predefined cl
 
 #Concepts#
 ##Message Thread Graphs##
-The idea is to generate one graph for each message thread. Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes should be shown at the same level. 
+The idea is to generate one graph for each message thread. Each messaging thread is a directed tree with directed edge going from child mail to parent mail. If a mail elicits two responses these two child nodes are shown at the same level. 
 
 ##Author Interaction Graphs##
 These graphs that show the interaction between authors either through multiple edges or through edge weights. There is an edge from one author to another if the former sent a message to the latter. These graphs can be generated either thread-wise and for the entire mailing list.
