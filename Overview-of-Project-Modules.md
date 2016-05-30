@@ -52,10 +52,13 @@ This module is used to generate bipartite graph among all the users and messages
 This module is used to generate graphs that show the interaction between authors either through multiple edges or through edge weights. There is an edge from one author to another if the former sent a message to the latter. These graphs depict thread-wise interaction of the authors for the entire mailing list and these interactions are labelled in chronological order to help identify the flow of messages across authors.
 
 # graph_authors_community.py
+This module is used to find the community structure of the network according to the Infomap method of Martin Rosvall and Carl T. Bergstrom and returns an appropriate VertexClustering object. This module has been implemented using both the iGraph package and the Infomap tool from MapEquation.org. The VertexClustering object represents the clustering of the vertex set of a graph and also provides some methods for getting the subgraph corresponding to a cluster and such.
 
 # graph_authors_motif.py
+This module uses Graph-Tool.clustering package to count the occurrence of motifs (which are k-size node-induced subgraphs) and consequently obtain the motif significance profile, for subgraphs with k vertices. The functions in Graph-Tool implement the ESU and RAND-ESU algorithms as described in S. Wernicke, “Efficient detection of network motifs”, IEEE/ACM Transactions on Computational Biology and Bioinformatics. Then tuples with three lists are written to a text file: the list of motifs found, the list with their respective counts, and their respective z-scores.
 
 # hypergraph_generate_edge.py
+This module is used to model each discussion thread as one hypergraph. All the email header information can be represented as one hyperedge of a hypergraph. This concise format for representing a discussion thread is as a hypergraph is then stored as a table to a CSV file, with the author column headers containing the ids of the authors. All the author columns are sorted left to right in the descending order of out degree, followed by in degree. The authors identified in this discussion thread are indexed in a separate file using the author_uid_map.py.
 
 # wh_table_authors.py
 
