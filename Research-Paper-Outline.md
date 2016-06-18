@@ -92,6 +92,7 @@ An author is said to be an active participant in a thread if he has sent at leas
 5. Distribution of Hyperedges among Authors
 ![Hyperedge Distribution]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/hyperedge_distribution.png)
+This graph represents the number of receiving vertices upon which the hyperedge is incident on, with the y-axis measuring the number of such hyperedges incident on the corresponding number of edges represented by the x-axis. The graph resembles a Poisson curve where it peaks such that maximum number of hyperedges are incident on 5 vertices and then decreases from that maximum. 
 
 6. Clustering Coefficients of the Authors
 For unweighted graphs, the clustering of a node u is the fraction of possible triangles through that node that exist, and  for weighted graphs, the clustering is defined as the geometric average of the subgraph edge weights. Clustering coefficients for the author's network was generated using the clustering module of the NetworkX package.
