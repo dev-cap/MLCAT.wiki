@@ -48,7 +48,7 @@ We can take three kinds of graphs for any temporal graph. They are: aggregate gr
 1. Community detection 
 
 ###Community Detection###
-Community detection algorithms are used to find the clustering and modularity coefficients across timescales, and associate relevant labels for communities and the authors belonging to them through text mining.
+Community detection algorithms are used to find the clustering and modularity coefficients across timescales, and associate relevant labels for communities and the authors belonging to them through text mining. Infomap community detection algorithm pertaining to weighted and directed links was used for the multilevel community detection analysis. 
 
 #Statistical Results##
 ## Statistics on the Discussion Threads##
@@ -82,14 +82,19 @@ The participant_size table is a series between the number of mails in a thread a
 
 3. Degree Distribution of Authors
 ![Degree Distribution of Authors](https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/degree_dist_hist.png)
+The degree distribution of the nodes is as expected having a mean of zero (as sum of in-degrees = sum of out-degrees) with a standard deviation of 57.22. The degree distribution curve is bell shaped without any skew and is centered at zero. Excluding some outliers, most of the degree differentials are around zero with 90th percentile of 23 and 95th percentile of 42 for the absolute values of the degree differentials.
 
 4. Author Thread Participation
 ![Author Thread Participation]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/author_thread_participation.png)
+An author is said to be an active participant in a thread if he has sent at least one mail in the thread. This graph represents the total number of threads each author has participated in. It can be seen that majority of the subscribers to the mailing list are passive observers. This finding correlates with the observations from hyperedges generated for the threads. 
 
 5. Distribution of Hyperedges among Authors
 ![Hyperedge Distribution]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/hyperedge_distribution.png)
+
+6. Clustering Coefficients of the Authors
+For unweighted graphs, the clustering of a node u is the fraction of possible triangles through that node that exist, and  for weighted graphs, the clustering is defined as the geometric average of the subgraph edge weights. Clustering coefficients for the author's network was generated using the clustering module of the NetworkX package.
 
 #Conclusions#
 1. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths: 
