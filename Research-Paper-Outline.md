@@ -1,5 +1,4 @@
 # Data Preprocessing#
-email stream --> RFC 822 headers --> json file, UID dictionary
 
 ## Data Collection Methodology for IMAP##
 From the email stream of the mailing list that has been cleaned from spam, the RFC 822 mail headers are extracted and the From, To, CC, Message-ID, In-Reply-To and the time-stamp fields are saved to a JSON file ("headers.json") using the **imap_hdr.py** and **imap_conn.py** modules. The mapping between the UIDs and Message-IDs are stored in another JSON file ("thread_uid_map.json") in order to facilitate the reconstruction of the threads from the Reference or In-Reply-To fields. Since we have access to the mails after the time of subscription to the mailing list, if any of the mails contain a reference to mails before subscription (in the form of a 0 in its list of references), then they represent some sort of incomplete information and cannot be included for analysis. The JSON file is cleaned to remove such orphaned children nodes using the **"data_cleanup.py"** module and saved to clean_data.json. 
@@ -67,9 +66,7 @@ The width height table is a representation of the number of nodes in the graph t
 
 ![Thread Length Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/thread_length_hist.png)
 
-![Message Inter-Arrival Times Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/Inter_arrival_times_hist.png)
-
-![Message Inter-Arrival Times Histogram with time ranging from 0 to 10000](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
+![Message Response Time Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
 
 ## Statistics on the Author Network##
 1. Width Height Table for the Author Interaction Graph
@@ -94,7 +91,12 @@ An author is said to be an active participant in a thread if he has sent at leas
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/hyperedge_distribution.png)
 This graph represents the number of receiving vertices upon which the hyperedge is incident on, with the y-axis measuring the number of such hyperedges incident on the corresponding number of edges represented by the x-axis. The graph resembles a Poisson curve where it peaks such that maximum number of hyperedges are incident on 5 vertices and then decreases from that maximum. 
 
-6. Clustering Coefficients of the Authors
+8. Conversation Refresh Times (CRT)
+For a pair of users, this refers to the time when one conversation ends and another one starts. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency.
+![Conversation Refresh Times Histogram]
+(https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/conversation_refresh_times.png)
+
+7. Clustering Coefficients of the Authors
 For unweighted graphs, the clustering of a node u is the fraction of possible triangles through that node that exist, and  for weighted graphs, the clustering is defined as the geometric average of the subgraph edge weights. Clustering coefficients for the author's network was generated using the clustering module of the NetworkX package.
 
 #Conclusions#
