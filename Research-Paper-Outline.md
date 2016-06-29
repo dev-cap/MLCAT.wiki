@@ -51,11 +51,12 @@ Community detection algorithms are used to find the clustering and modularity co
 
 #Statistical Results##
 ## Statistics on the Discussion Threads##
-1. Width-Height Table for Threads
+### 1. Width-Height Table for Threads
 The width height table is a representation of the number of nodes in the graph that have a given height and a given number of children in a tabular form. The wh_table_threads.py module generates a width height table for the authors graph and saves it as a CSV file.
 ![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																												
 
-2. A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
+### 2. Discussion Thread Lengths
+A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
  - Ignoring threads that have only a single author: 
     - 95th Percentile Thread Length: 1238550.0 secs. or 344.04 hrs. 
     - 99th Percentile Thread Length: 3603957.0 secs. or 1001.01 hrs. 
@@ -67,6 +68,15 @@ The width height table is a representation of the number of nodes in the graph t
 ![Thread Length Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/thread_length_hist.png)
 
 ![Message Response Time Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
+
+### 3. Message Activity Heatmaps
+To estimate the user activity on an online community, we divide the 24 hours of a day into 48 bins of 30 minutes each. Each bin consists of the number of messages sent during that particular time interval. The daily bins are aggregated into monthly bins. The activity information gained from such heatmaps would inform the new users of a mailing list about the peak hours and increase the chances of participating in active conversations during specific times of a day.
+The following heatmap shows the weekly message activity:
+![Weekly Message Activity Heatmap]
+(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/monthly-message-activity-heatmap.png)
+The following heatmap shows the monthly message activity:
+![Monthly Message Activity Heatmap]
+(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/weekly-message-activity-heatmap.png)
 
 ## Statistics on the Author Network##
 ### 1. Width Height Table for the Author Interaction Graph
