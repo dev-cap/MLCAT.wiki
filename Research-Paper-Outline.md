@@ -69,34 +69,34 @@ The width height table is a representation of the number of nodes in the graph t
 ![Message Response Time Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
 
 ## Statistics on the Author Network##
-1. Width Height Table for the Author Interaction Graph
-The width height table for the authors is a representation of the number of total and new authors in a thread aggregated at a given generation.
+### 1. Width Height Table for the Author Interaction Graph
 ![Width Height Table for the Author Interaction Graph](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_authors.png)
+The width height table for the authors is a representation of the number of total and new authors in a thread aggregated at a given generation.
 
-2. Participant-Size Table
-The participant_size table is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. The first twenty entries of this table is given below:
+### 2. Participant-Size Table
 ![Participant Size Table](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/participant_size_table.png)
+The participant_size table is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. The first twenty entries of this table is given above.
 
-3. Degree Distribution of Authors
+### 3. Degree Distribution of Authors
 ![Degree Distribution of Authors](https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/degree_dist_hist.png)
 The degree distribution of the nodes is as expected having a mean of zero (as sum of in-degrees = sum of out-degrees) with a standard deviation of 57.22. The degree distribution curve is bell shaped without any skew and is centered at zero. Excluding some outliers, most of the degree differentials are around zero with 90th percentile of 23 and 95th percentile of 42 for the absolute values of the degree differentials.
 
-4. Author Thread Participation
+### 4. Author Thread Participation
 ![Author Thread Participation]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/author_thread_participation.png)
 An author is said to be an active participant in a thread if he has sent at least one mail in the thread. This graph represents the total number of threads each author has participated in. It can be seen that majority of the subscribers to the mailing list are passive observers. This finding correlates with the observations from hyperedges generated for the threads. 
 
-5. Distribution of Hyperedges among Authors
+### 5. Distribution of Hyperedges among Authors
 ![Hyperedge Distribution]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/hyperedge_distribution.png)
 This graph represents the number of receiving vertices upon which the hyperedge is incident on, with the y-axis measuring the number of such hyperedges incident on the corresponding number of edges represented by the x-axis. The graph resembles a Poisson curve where it peaks such that maximum number of hyperedges are incident on 5 vertices and then decreases from that maximum. 
 
-8. Conversation Refresh Times (CRT)
-For a pair of users, this refers to the time when one conversation ends and another one starts. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency.
+### 8. Conversation Refresh Times (CRT)
 ![Conversation Refresh Times Histogram]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/conversation_refresh_times.png)
+For a pair of users, this refers to the time when one conversation ends and another one starts. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency.
 
-7. Clustering Coefficients of the Authors
+### 7. Clustering Coefficients of the Authors 
 For unweighted graphs, the clustering of a node u is the fraction of possible triangles through that node that exist, and  for weighted graphs, the clustering is defined as the geometric average of the subgraph edge weights. Clustering coefficients for the author's network was generated using the clustering module of the NetworkX package.
 
 #Conclusions#
