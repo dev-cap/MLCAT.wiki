@@ -104,7 +104,7 @@ This graph represents the number of receiving vertices upon which the hyperedge 
 ### 8. Conversation Refresh Times (CRT)
 ![Conversation Refresh Times Histogram]
 (https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/conversation_refresh_times.png)
-For a pair of users, this refers to the time when one conversation ends and another one starts. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency.
+For a pair of users, this refers to the time when one conversation (or a thread) ends and another one starts and for overlapping conversations, the last matching messages are considered. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency. 
 
 ### 7. Clustering Coefficients of the Authors 
 For unweighted graphs, the clustering of a node u is the fraction of possible triangles through that node that exist, and  for weighted graphs, the clustering is defined as the geometric average of the subgraph edge weights. Clustering coefficients for the author's network was generated using the clustering module of the NetworkX package.
