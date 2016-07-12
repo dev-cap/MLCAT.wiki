@@ -15,6 +15,12 @@ https://pymotw.com/2/imaplib/
 http://stackoverflow.com/questions/28776250/move-mail-in-imap-with-python-library
 
 ###Visualization Techniques####
+[Beautiful Dendrograms](http://www.sthda.com/english/wiki/beautiful-dendrogram-visualizations-in-r-5-must-known-methods-unsupervised-machine-learning)    
+[Another dendrogram tutorial](https://cran.r-project.org/web/packages/dendextend/vignettes/introduction.html#changing-a-dendrograms-structure) -- contains information related to composing a dendrogram and changing the height of merges    
+[dendextend](https://cran.r-project.org/web/packages/dendextend/dendextend.pdf) package documentation)        
+
+[Data mining clusters](http://www.sthda.com/english/wiki/clustering-validation-statistics-4-vital-things-everyone-should-know-unsupervised-machine-learning)    
+
 http://sebastianraschka.com/Articles/heatmaps_in_r.html    
 http://nbviewer.jupyter.org/github/rasbt/pattern_classification/blob/master/clustering/hierarchical/clust_complete_linkage.ipynb    
 http://blog.rstudio.org/2015/06/24/d3heatmap/   
