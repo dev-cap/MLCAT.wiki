@@ -59,12 +59,17 @@ Dendrograms, which are tree diagrams used to show the arrangement of clusters id
 **Vertex Clustering from the Infomap Method**
 ![Infomap Vertex Clustering](https://github.com/prasadtalasila/MailingListParser/blob/development/data/vertex_clustering_infomap.png)
 
+###Keyword Digest###
+The keywords pertaining to each author was extracted after the tokenization and lemmatization of the mails. The WordNet lemmatizer was used and a custom set of stop words that included common English words along with frequently used technical jargon were removed after tokenization. From this keyword digest of the authors, a term-document matrix was constructed such that the columns of the matrix are the users and the rows of the matrix correspond to the keywords. Each entry equals the tf-idf normalized coefficient of the keyword for a user. If a keyword is not present in the top-10 keywords of a user, then the corresponding matrix entry would be zero. On the resultant matrix, singular value decomposition (SVD) was performed to reduce the dimensions that need to be considered. From SVD analysis, the diagonal values of the transformation matrix tell us the most important clusters of keywords for all the users. The 95th percentile of these diagonal elements turned out to be at the 531st element out of 1000 elements.
+
+Using the top-10 keywords of each author, the recurring keywords of the group was computed. The clusters provided by the Infomap clustering algorithm was used for this purpose.
+In order to complete this step, chi-square goodness of fit was performed on the document-term matrix, i.e., the transpose matrix of the term-document matrix.
+
 #Statistical Results##
 ## Statistics on the Discussion Threads##
 ### 1. Width-Height Table for Threads
 The width height table is a representation of the number of nodes in the graph that have a given height and a given number of children in a tabular form. The wh_table_threads.py module generates a width height table for the authors graph and saves it as a CSV file.
-![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																												
-
+![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																			
 ### 2. Discussion Thread Lengths
 A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
  - Ignoring threads that have only a single author:
