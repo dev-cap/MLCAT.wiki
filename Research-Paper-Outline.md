@@ -88,10 +88,10 @@ A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)
 To estimate the user activity on an online community, we divide the 24 hours of a day into 48 bins of 30 minutes each. Each bin consists of the number of messages sent during that particular time interval. The daily bins are aggregated into monthly bins. The activity information gained from such heatmaps would inform the new users of a mailing list about the peak hours and increase the chances of participating in active conversations during specific times of a day.
 The following heatmap shows the weekly message activity:
 ![Weekly Message Activity Heatmap]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/monthly-message-activity-heatmap.png)
+(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/weekly-message-activity-heatmap.png)
 The following heatmap shows the monthly message activity:
 ![Monthly Message Activity Heatmap]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/weekly-message-activity-heatmap.png)
+(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/monthly-message-activity-heatmap.png)
 
 ## Statistics on the Author Network##
 ### 1. Width Height Table for the Author Interaction Graph
