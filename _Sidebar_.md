@@ -7,7 +7,8 @@
 
 ### Implementation ####
 + [Project Modules](https://github.com/prasadtalasila/MailingListParser/wiki/Overview-of-Project-Modules)    
-+ [Algorithm Documentation](https://github.com/prasadtalasila/MailingListParser/wiki/Algorithm-Documentation)
++ [Algorithm Documentation](https://github.com/prasadtalasila/MailingListParser/wiki/Algorithm-Documentation)    
++ [Refactoring](https://github.com/prasadtalasila/MailingListParser/wiki/TODO:-Refactoring-Work)    
 
 ### Appendix ###
 + [Useful References](https://github.com/prasadtalasila/MailingListParser/wiki/Useful-References)    
