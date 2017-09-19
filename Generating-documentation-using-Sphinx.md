@@ -5,7 +5,11 @@ Install sphinx using one of the following commands-
     sudo apt-get install python-sphinx (python3-sphinx if you are using python3) 
 
     sudo pip install sphinx (pip3 if you are using python3)  
-  
+ 
+If sphinx was already installed,update it using- 
+ 
+    sudo pip install --upgrade sphinx (pip3 for python3)
+
 Navigate to your project's root directory(cd project/).In your terminal, run this command to start the QuickStart for Sphinx which will help in
 generating the basic structure for your documentation-  
 
@@ -79,6 +83,6 @@ This tutorial will guide you in writing the rst files.
 (Refer : https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html)  
 
 To generate html pages from your .rst files,run-  
-    make html  
+    sudo make html  
 
 The HTML pages are in _build/html and you can open the index.html to get your documentation.
