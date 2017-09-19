@@ -82,7 +82,8 @@ Create introduction .rst and other files according to your requirement and add t
 This tutorial will guide you in writing the rst files.  
 (Refer : https://thomas-cokelaer.info/tutorials/sphinx/rest_syntax.html)  
 
-To generate html pages from your .rst files,run-  
+To generate html pages from your .rst files,run- 
+  
     sudo make html  
 
 The HTML pages are in _build/html and you can open the index.html to get your documentation.
