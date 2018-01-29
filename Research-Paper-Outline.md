@@ -51,13 +51,15 @@ Community detection algorithms are used to find the clustering and modularity co
 Dendrograms, which are tree diagrams used to show the arrangement of clusters identified by the hierarchical clustering algorithms, were plotted with using the results given by the aforementioned algorithms, along with the vertex clustering for the Infomap method. Due to the restrictions in visually representing a large number of authors, the 1000 most active authors in the mailing list were used for plotting the dendrograms.
 
 **Dendrogram from the Edge-betweenness Method**
-![Edge-betweenness Dendrogram](https://github.com/prasadtalasila/MailingListParser/blob/development/data/dendrogram_edge_betweenness.png)
+
+[[Images/dendrogram_edge_betweenness.png]]
+
 
 **Dendrogram from the Infomaps Method**
-![Infomaps Dendrogram](https://github.com/prasadtalasila/MailingListParser/blob/development/data/dendrogram_infomap.png)
+[[Images/dendrogram_infomap.png]]
 
 **Vertex Clustering from the Infomap Method**
-![Infomap Vertex Clustering](https://github.com/prasadtalasila/MailingListParser/blob/development/data/vertex_clustering_infomap.png)
+[[Images/vertex_clustering_infomap.png]]
 
 ### Keyword Digest ###
 The keywords pertaining to each author was extracted after the tokenization and lemmatization of the mails. The WordNet lemmatizer was used and a custom set of stop words that included common English words along with frequently used technical jargon were removed after tokenization. From this keyword digest of the authors, a term-document matrix was constructed such that the columns of the matrix are the users and the rows of the matrix correspond to the keywords. Each entry equals the tf-idf normalized coefficient of the keyword for a user. If a keyword is not present in the top-10 keywords of a user, then the corresponding matrix entry would be zero. On the resultant matrix, singular value decomposition (SVD) was performed to reduce the dimensions that need to be considered. From SVD analysis, the diagonal values of the transformation matrix tell us the most important clusters of keywords for all the users. The 95th percentile of these diagonal elements turned out to be at the 531st element out of 1000 elements.
@@ -69,7 +71,8 @@ In order to complete this step, chi-square goodness of fit was performed on the 
 ## Statistics on the Discussion Threads ##
 ### 1. Width-Height Table for Threads ###
 The width height table is a representation of the number of nodes in the graph that have a given height and a given number of children in a tabular form. The wh_table_threads.py module generates a width height table for the authors graph and saves it as a CSV file.
-![Width Height Table for Threads](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_threads.png)																			
+
+[[Images/wh_table_threads.png]]																		
 ### 2. Discussion Thread Lengths ###
 A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)) and 2 authors participating (with 0.5 Standard Deviation(s)) in the discussion. The following are the 95th and 99th percentile thread lengths:
  - Ignoring threads that have only a single author:
@@ -80,45 +83,40 @@ A typical discussion thread can span 3 generations (with 1 Standard Deviation(s)
     - 99th Percentile Thread Length: 4674019.0 secs. or 1298.34 hrs.
  - Thus, by ignoring the threads that have only a single author, it takes 21 days for 95% of the threads in the LKML to end and 54 days for 99% of the threads to end.
 
-![Thread Length Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/thread_length_hist.png)
+[[Images/thread_length_hist.png]]
 
-![Message Response Time Histogram](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/inter_arrival_times_hist_range.png)
+[[Images/inter_arrival_times_hist_range.png]]
 
 ### 3. Message Activity Heatmaps ###
 To estimate the user activity on an online community, we divide the 24 hours of a day into 48 bins of 30 minutes each. Each bin consists of the number of messages sent during that particular time interval. The daily bins are aggregated into monthly bins. The activity information gained from such heatmaps would inform the new users of a mailing list about the peak hours and increase the chances of participating in active conversations during specific times of a day.
 The following heatmap shows the weekly message activity:
-![Weekly Message Activity Heatmap]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/weekly-message-activity-heatmap.png)
+[[Images/weekly-message-activity-heatmap.png]]
 The following heatmap shows the monthly message activity:
-![Monthly Message Activity Heatmap]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/heatmaps/monthly-message-activity-heatmap.png)
+[[Images/monthly-message-activity-heatmap.png]]
 
 ## Statistics on the Author Network ##
 ### 1. Width Height Table for the Author Interaction Graph ###
-![Width Height Table for the Author Interaction Graph](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/wh_table_authors.png)
+[[Images/data/graphs/wh_table_authors.png]]
 The width height table for the authors is a representation of the number of total and new authors in a thread aggregated at a given generation.
 
 ### 2. Participant-Size Table ###
-![Participant Size Table](https://github.com/prasadtalasila/MailingListParser/blob/master/data/graphs/participant_size_table.png)
+[[Images/participant_size_table.png]]
 The participant_size table is a series between the number of mails in a thread and the corresponding number of authors who have participated in that thread. The first twenty entries of this table is given above.
 
 ### 3. Degree Distribution of Authors ###
-![Degree Distribution of Authors](https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/degree_dist_hist.png)
+[[Images/degree_dist_hist.png]]
 The degree distribution of the nodes is as expected having a mean of zero (as sum of in-degrees = sum of out-degrees) with a standard deviation of 57.22. The degree distribution curve is bell shaped without any skew and is centered at zero. Excluding some outliers, most of the degree differentials are around zero with 90th percentile of 23 and 95th percentile of 42 for the absolute values of the degree differentials.
 
 ### 4. Author Thread Participation ###
-![Author Thread Participation]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/author_thread_participation.png)
+[[Images/author_thread_participation.png]]
 An author is said to be an active participant in a thread if he has sent at least one mail in the thread. This graph represents the total number of threads each author has participated in. It can be seen that majority of the subscribers to the mailing list are passive observers. This finding correlates with the observations from hyperedges generated for the threads.
 
 ### 5. Distribution of Hyperedges among Authors ###
-![Hyperedge Distribution]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/hyperedge_distribution.png)
+[[Images/hyperedge_distribution.png]]
 This graph represents the number of receiving vertices upon which the hyperedge is incident on, with the y-axis measuring the number of such hyperedges incident on the corresponding number of edges represented by the x-axis. The graph resembles a Poisson curve where it peaks such that maximum number of hyperedges are incident on 5 vertices and then decreases from that maximum.
 
 ### 8. Conversation Refresh Times (CRT) ###
-![Conversation Refresh Times Histogram]
-(https://github.com/prasadtalasila/MailingListParser/blob/development/data/graphs/conversation_refresh_times.png)
+[[Images/conversation_refresh_times.png]]
 For a pair of users, this refers to the time when one conversation (or a thread) ends and another one starts and for overlapping conversations, the last matching messages are considered. These times are generated as a probability distribution (PDF) and then plotted as a histogram between the conversation refresh times (in seconds) and frequency.
 
 ### 7. Clustering Coefficients of the Authors ###
