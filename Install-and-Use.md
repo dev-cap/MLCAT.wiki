@@ -4,7 +4,7 @@ This page provides information about how to install all the required package dep
 
 ## Install Python ##
 
-> sudo apt-get update
++ sudo apt-get update
 > sudo add-apt-repository ppa:fkrull/deadsnakes
 > sudo apt-get install -y python3.5
 > sudo apt-get install -y build-essential libssl-dev libffi-dev python-dev
