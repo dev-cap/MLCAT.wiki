@@ -25,6 +25,7 @@ http://sebastianraschka.com/Articles/heatmaps_in_r.html
 http://nbviewer.jupyter.org/github/rasbt/pattern_classification/blob/master/clustering/hierarchical/clust_complete_linkage.ipynb    
 http://blog.rstudio.org/2015/06/24/d3heatmap/   
 http://stat.ethz.ch/R-manual/R-patched/library/stats/html/heatmap.html    
+https://martin-thoma.com/configuration-files-in-python/    
 
 https://cran.r-project.org/web/packages/treemap/treemap.pdf   
 https://en.wikipedia.org/wiki/Treemapping   
