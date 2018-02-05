@@ -29,11 +29,11 @@ This will create a virtual environment after installing virtualenv and activate 
 - sudo apt-get install -y libcgal-dev
 - sudo apt-get install -y graphviz graphviz-dev libgraphviz-dev pkg-config
 - pip3 install pycairo  
-  echo 'deb http://downloads.skewed.de/apt/xenial xenial universe' | sudo tee -a  /etc/apt/sources.list
-  echo 'deb-src http://downloads.skewed.de/apt/xenial xenial universe' | sudo tee -a  /etc/apt/sources.list
- @@ -46,13 +46,11 @@ cd examples/python
-  make python3
-  python3 example-networkx.py
+- echo 'deb http://downloads.skewed.de/apt/xenial xenial universe' | sudo tee -a  /etc/apt/sources.list
+- echo 'deb-src http://downloads.skewed.de/apt/xenial xenial universe' | sudo tee -a  /etc/apt/sources.list
+- @@ -46,13 +46,11 @@ cd examples/python
+- make python3
+- python3 example-networkx.py
 
 ## Install nltk corpus wordnet ##
 
