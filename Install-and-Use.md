@@ -8,4 +8,4 @@ Open a terminal and use the following commands:
 
 `> cd MLCAT `
 
-`> bash MLCAT/etc/install_deps.shv `
+`> bash etc/install_deps.sh`
