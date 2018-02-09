@@ -7,3 +7,4 @@
     2. memory
 1. logging framework
 1. identify and quantify the requirements of (global) bulk data structures
+1. itertools to manage memory consumption of the data structure
