@@ -13,6 +13,6 @@
 ---
 
 ### Specific Refactoring Suggestions
-1. 
+1. change the functional param in get_lone_author_threads() of `read.py` to positional
 1. 
 1. 
