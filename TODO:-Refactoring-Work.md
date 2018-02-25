@@ -9,3 +9,10 @@
 1. identify and quantify the requirements of (global) bulk data structures
 1. itertools to manage memory consumption of the data structure
 1. Create call graphs using the information given on [this issue](https://github.com/DeveloperCAP/MLCAT/issues/45)
+
+---
+
+### Specific Refactoring Suggestions
+1. 
+1. 
+1. 
